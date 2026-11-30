@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3連勝じゃんけん</title>
+    <meta name="description" content="ゲームセンター風のじゃんけん。3連勝するとBONUS！">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="sign">
+        <div class="bulbs" aria-hidden="true"></div>
+        <p class="tag">3 WIN BONUS</p>
+        <h1>3連勝じゃんけん</h1>
+        <div class="bulbs" aria-hidden="true"></div>
+    </header>
+
+    <main>
+        <section class="rule">
+            <h2>あそびかた</h2>
+            <ol>
+                <li>ボタンを押して、コンピューターとじゃんけん</li>
+                <li>勝つとランプが点灯。<b>負ける</b>と全部消える</li>
+                <li><b>3連勝</b>すると、BONUS！</li>
+            </ol>
+        </section>
+        <!-- じゃんけんマシン -->
+        <section id="cabinet" class="cabinet">
+            <div class="lamps">
+                <span id="lamp_win" class="lamp">かち</span>
+                <span id="lamp_draw" class="lamp">あいこ</span>
+                <span id="lamp_lose" class="lamp">まけ</span>
+            </div>
+
+            <div class="sunburst">
+                <div class="led-ring">
+                    <div class="led">
+                        <div id="pix_gu" class="pix hide">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i
+                                class="on"></i><i class="on"></i><i></i><i class="on"></i><i
+                                class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div id="pix_cho" class="pix hide"><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div id="pix_par" class="pix hide"><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i
+                                class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i
+                                class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i
+                                class="on"></i><i
+                                class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <span id="led_text" class="led-text">？</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="pc-line">コンピューターの出した手は？「<span id="pc_hands">なに？</span>」</p>
+            <p id="judgment" class="judgment">手を選んでね</p>
+
+            <!-- 連勝ランプ -->
+            <p class="streak-title">連勝ランプ</p>
+            <div class="streak-lamps" aria-hidden="true">
+                <span id="s1" class="round-lamp"></span>
+                <span id="s2" class="round-lamp"></span>
+                <span id="s3" class="round-lamp"></span>
+            </div>
+
+            <p class="status">
+                連勝 <b id="streak_no">0</b>
+                <span class="dot">｜</span>
+                最高 <b id="best_streak">0</b>
+                <span class="dot">｜</span>
+                BONUS <b id="bonus_count">0</b>回
+            </p>
+            <p class="status">
+                勝ち <b id="win_count">0</b>
+                負け <b id="lose_count">0</b>
+                あいこ <b id="draw_count">0</b>
+            </p>
+
+            <div class="hands">
+                <div class="push">
+                    <span class="push-icon">✊</span>
+                    <button id="gu_btn" class="push-btn" type="button" aria-label="グー"></button>
+                    <span class="push-label">グー</span>
+                </div>
+                <div class="push">
+                    <span class="push-icon">✌️</span>
+                    <button id="cho_btn" class="push-btn" type="button" aria-label="チョキ"></button>
+                    <span class="push-label">チョキ</span>
+                </div>
+                <div class="push">
+                    <span class="push-icon">✋</span>
+                    <button id="par_btn" class="push-btn" type="button" aria-label="パー"></button>
+                    <span class="push-label">パー</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- あそびかた -->
+    </main>
+
+    <footer class="foot">
+        <p>3連勝じゃんけん</p>
+    </footer>
+
+    <script>
+    // ===============================
+    // 3連勝じゃんけん(ゲームセンター風)
+    // ルール:
+    //  1. グー・チョキ・パーを選んで、コンピューターとじゃんけん
+    //  2. 勝つと「連勝」が1つ増える。負けると0に戻る。あいこはそのまま
+    //  3. 3連勝すると BONUS！
+    // ===============================
+
+    // ---- 成績(変数) ----
+    let winCount = 0;     // 勝った回数
+    let loseCount = 0;    // 負けた回数
+    let drawCount = 0;    // あいこの回数
+    let streak = 0;       // 今の連勝
+    let bestStreak = 0;   // 最高の連勝
+    let bonusCount = 0;   // BONUSを出した回数
+
+    // ---- HTMLの部品を取ってくる(DOM) ----
+    const cabinet = document.getElementById("cabinet");
+    const pcHands = document.getElementById("pc_hands");
+    const ledText = document.getElementById("led_text");
+    const pixGu = document.getElementById("pix_gu");
+    const pixCho = document.getElementById("pix_cho");
+    const pixPar = document.getElementById("pix_par");
+    const judgment = document.getElementById("judgment");
+    const lampWin = document.getElementById("lamp_win");
+    const lampDraw = document.getElementById("lamp_draw");
+    const lampLose = document.getElementById("lamp_lose");
+    const s1 = document.getElementById("s1");
+    const s2 = document.getElementById("s2");
+    const s3 = document.getElementById("s3");
+
+    // ---- じゃんけんを1回する ----
+    // myTe: あなたの手  0 = グー, 1 = チョキ, 2 = パー
+    function play(myTe) {
+        // 前回3連勝していたら、連勝を0に戻してスタート
+        if (streak >= 3) {
+            streak = 0;
+        }
+
+        // コンピューターの手を、乱数で決める(0・1・2のどれか)
+        const pcTe = Math.floor(Math.random() * 3);
+
+        // 手の名前を決める
+        let pcName;
+        if (pcTe === 0) {
+            pcName = "グー";
+        } else if (pcTe === 1) {
+            pcName = "チョキ";
+        } else {
+            pcName = "パー";
+        }
+
+        // コンピューターの手を表示(文字とLED)
+        pcHands.textContent = pcName;
+        ledText.textContent = pcName;
+        // コンピューターの手を、LEDのドットの絵で出す(出す手だけ表示する)
+        pixGu.className = "pix hide";
+        pixCho.className = "pix hide";
+        pixPar.className = "pix hide";
+        if (pcTe === 0) {
+            pixGu.className = "pix";
+        } else if (pcTe === 1) {
+            pixCho.className = "pix";
+        } else {
+            pixPar.className = "pix";
+        }
+        ledText.className = "led-text";
+        cabinet.className = "cabinet";
+
+        // ランプをいったん全部消す
+        lampWin.className = "lamp";
+        lampDraw.className = "lamp";
+        lampLose.className = "lamp";
+
+        // 勝ち負けの判定
+        if (myTe === pcTe) {
+            // あいこ(連勝はそのまま)
+            drawCount = drawCount + 1;
+            judgment.textContent = "あいこ！もう一回";
+            judgment.className = "judgment draw";
+            lampDraw.className = "lamp on";
+        } else if (
+            (myTe === 0 && pcTe === 1) ||   // グー  は チョキ に勝つ
+            (myTe === 1 && pcTe === 2) ||   // チョキ は パー   に勝つ
+            (myTe === 2 && pcTe === 0)      // パー  は グー   に勝つ
+        ) {
+            // 勝ち(連勝が1つ増える)
+            winCount = winCount + 1;
+            streak = streak + 1;
+            if (streak > bestStreak) {
+                bestStreak = streak;
+            }
+            judgment.textContent = "あなたの勝ち！ " + streak + "連勝";
+            judgment.className = "judgment win";
+            lampWin.className = "lamp on";
+
+            // 3連勝なら BONUS！
+            if (streak === 3) {
+                bonusCount = bonusCount + 1;
+                judgment.textContent = "3連勝！BONUS！！";
+                judgment.className = "judgment win bonus";
+                pixGu.className = "pix hide";
+                pixCho.className = "pix hide";
+                pixPar.className = "pix hide";
+                ledText.textContent = "BONUS";
+                ledText.className = "led-text bonus";
+                cabinet.className = "cabinet bonus";
+            }
+        } else {
+            // 負け(連勝は0に戻る)
+            loseCount = loseCount + 1;
+            streak = 0;
+            judgment.textContent = "あなたの負け…連勝ストップ";
+            judgment.className = "judgment lose";
+            lampLose.className = "lamp on";
+        }
+
+        // 連勝ランプ(連勝の数だけ光る)
+        s1.className = "round-lamp";
+        s2.className = "round-lamp";
+        s3.className = "round-lamp";
+        if (streak >= 1) {
+            s1.className = "round-lamp on";
+        }
+        if (streak >= 2) {
+            s2.className = "round-lamp on";
+        }
+        if (streak >= 3) {
+            s3.className = "round-lamp on";
+        }
+
+        // 成績を表示
+        document.getElementById("streak_no").textContent = streak;
+        document.getElementById("best_streak").textContent = bestStreak;
+        document.getElementById("bonus_count").textContent = bonusCount;
+        document.getElementById("win_count").textContent = winCount;
+        document.getElementById("lose_count").textContent = loseCount;
+        document.getElementById("draw_count").textContent = drawCount;
+    }
+
+    // ---- ボタンを押したとき(イベント) ----
+    document.getElementById("gu_btn").onclick = function () {
+        play(0);
+    };
+    document.getElementById("cho_btn").onclick = function () {
+        play(1);
+    };
+    document.getElementById("par_btn").onclick = function () {
+        play(2);
+    };
+    </script>
+</body>
+
+</html>
